@@ -1,3 +1,22 @@
+1.2.3-fork.0 / unreleased
+=========================
+
+* Fork of cookie-signature 1.2.2 (tj/node-cookie-signature, by TJ
+  Holowaychuk and contributors) at abedmurrar/cookie-signature, with the
+  same results and the same errors
+* Strict TypeScript in `src/`, compiled by tsc to CommonJS `index.js`
+  (`module.exports` is `{ sign, unsign }`, with no `__esModule` marker), and
+  a hand-written `index.d.ts` with the signatures of
+  `@types/cookie-signature` 1.1.2
+* As in 1.2.2, `sign` and `unsign` have no `name`, `unsign` calls the
+  module's own `sign` property, and `crypto.createHmac` and
+  `crypto.timingSafeEqual` are looked up on each call
+* Requires Node.js 22 or newer
+* Tests: 1.2.2's mocha suite on `node:test`, with `node:assert` in place of
+  should, plus a property test against cookie-signature 1.2.2
+* CI: Node.js 22, 24 and 26 on Linux and Windows, 100% coverage, lint,
+  types, and a tinybench benchmark against 1.2.2
+
 1.2.2 / 2024-10-29
 ==================
 
