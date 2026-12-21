@@ -10,6 +10,7 @@ const unsign2: typeof cookieSignature.unsign = implementation.unsign
 void [sign1, sign2, unsign1, unsign2]
 
 // what code typed against @types/cookie-signature 1.1.2 writes (Express among it)
+import { Buffer } from 'node:buffer'
 import { sign, unsign } from '..'
 const signed: string = sign('hello', 'secret')
 const back: string | false = unsign(signed, Buffer.from('secret'))
